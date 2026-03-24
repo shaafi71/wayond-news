@@ -1,0 +1,16 @@
+[
+  {
+    "account_handle": "cryptonews_radar",
+    "headline": "Bitcoin ETF inflows rise this week",
+    "summary": "Public reports suggest ETF inflows increased, reflecting stronger institutional interest.",
+    "source_url": "https://example.com/news1",
+    "tags": ["BTC", "ETF", "Market"]
+  },
+  {
+    "account_handle": "altcoin_spotlight",
+    "headline": "Solana activity increases as developers ship new updates",
+    "summary": "Network activity and ecosystem updates continue to grow according to public sources.",
+    "source_url": "https://example.com/news2",
+    "tags": ["SOL", "Ecosystem"]
+  }
+]
