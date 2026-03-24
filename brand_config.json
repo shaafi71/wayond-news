@@ -1,0 +1,126 @@
+{
+  "brand": {
+    "name": "FydBlock",
+    "tagline": "AI-powered crypto insights. Human-approved posts.",
+    "logo_path": "assets/logo.png",
+    "watermark_text": "@FydBlock"
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1080,
+    "safe_margin": 80
+  },
+  "colors": {
+    "bg_dark": "#0B0F17",
+    "bg_mid": "#121A2A",
+    "text_primary": "#FFFFFF",
+    "text_muted": "#B8C2D9",
+    "accent_primary": "#4F8CFF",
+    "accent_secondary": "#00D4FF",
+    "danger": "#FF4D4D",
+    "success": "#35D07F"
+  },
+  "typography": {
+    "headline_font": "assets/fonts/Anton-Regular.ttf",
+    "body_font": "assets/fonts/Montserrat-SemiBold.ttf",
+    "mono_font": "assets/fonts/JetBrainsMono-Bold.ttf",
+    "headline_tracking": -1,
+    "line_height_headline": 1.08,
+    "line_height_body": 1.2
+  },
+  "render_defaults": {
+    "output_format": "png",
+    "jpeg_quality": 92,
+    "use_srgb": true,
+    "text_shadow": {
+      "enabled": true,
+      "opacity": 0.55,
+      "blur": 6,
+      "offset_x": 0,
+      "offset_y": 3
+    },
+    "overlay": {
+      "enabled": true,
+      "type": "linear_gradient",
+      "from_rgba": [0, 0, 0, 0.05],
+      "to_rgba": [0, 0, 0, 0.72],
+      "direction": "bottom"
+    },
+    "logo": {
+      "enabled": false,
+      "max_width": 110,
+      "padding": 40,
+      "position": "top_left",
+      "opacity": 0.95
+    },
+    "footer": {
+      "enabled": true,
+      "height": 120,
+      "divider": true,
+      "watermark_opacity": 0.7
+    }
+  },
+  "content_policy": {
+    "blocked_phrases": [
+      "guaranteed profit",
+      "guaranteed returns",
+      "100% success",
+      "risk-free",
+      "no risk",
+      "double your money",
+      "get rich",
+      "instant profit",
+      "easy money",
+      "signals",
+      "vip signals",
+      "premium signals",
+      "insider",
+      "leaked",
+      "secret strategy",
+      "sure shot",
+      "sure-win",
+      "will hit $",
+      "going to $",
+      "next target",
+      "buy now",
+      "sell now",
+      "ape in",
+      "pump",
+      "moon",
+      "100x",
+      "1000x",
+      "don't miss",
+      "last chance",
+      "leverage",
+      "margin",
+      "liquidation"
+    ],
+    "banned_content_categories": [
+      "price_prediction",
+      "guaranteed_profit",
+      "leverage_calls",
+      "direct_financial_advice"
+    ]
+  },
+  "sources": {
+    "pexels": {
+      "enabled": true,
+      "orientation": "square",
+      "default_query_suffix": "finance technology abstract",
+      "min_width": 1200
+    },
+    "unsplash": {
+      "enabled": true,
+      "orientation": "squarish",
+      "default_query_suffix": "finance trading abstract",
+      "min_width": 1200
+    }
+  },
+  "templates_enabled": [
+    "news_card_v1",
+    "education_card_v1",
+    "bot_update_v1",
+    "meme_card_v1",
+    "market_mood_v1"
+  ]
+}
