@@ -5,6 +5,7 @@ from app.services.templates.template_selector import (
     get_template_selector,
     select_and_render,
 )
+from app.services.templates.split_panel_template import SplitPanelTemplate
 
 __all__ = [
     "BaseTemplate",
@@ -12,4 +13,5 @@ __all__ = [
     "TemplateSelector",
     "get_template_selector",
     "select_and_render",
+    "SplitPanelTemplate",
 ]

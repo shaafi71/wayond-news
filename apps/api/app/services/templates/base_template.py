@@ -33,6 +33,16 @@ class TemplateInputs:
     location_tag: Optional[str] = None
     developer_tag: Optional[str] = None
 
+    # ── SplitPanelTemplate extras (ignored by all other templates) ────────────
+    # Secondary image displayed as a circular thumbnail in the photo zone.
+    secondary_image_bytes: Optional[bytes] = None
+    # Short date string shown above the headline (e.g. "Wednesday 11 March").
+    # Falls back to location_tag if not supplied.
+    date_label: Optional[str] = None
+    # Key phrase rendered in a gold rounded-rect box (black text) appended
+    # inline after the last headline words, or on a new line if too wide.
+    highlight_phrase: Optional[str] = None
+
 
 class BaseTemplate(ABC):
     """Abstract base for every Binayah poster template."""

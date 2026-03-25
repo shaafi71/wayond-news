@@ -7,6 +7,7 @@ from app.services.templates.bold_market_template import BoldMarketTemplate
 from app.services.templates.elegant_minimal_template import ElegantMinimalTemplate
 from app.services.templates.story_template import StoryTemplate
 from app.services.templates.carousel_slide_template import CarouselSlideTemplate
+from app.services.templates.split_panel_template import SplitPanelTemplate
 
 logger = logging.getLogger(__name__)
 
@@ -17,6 +18,7 @@ class TemplateSelector:
             ProfessionalLuxuryTemplate(),
             BoldMarketTemplate(),
             ElegantMinimalTemplate(),
+            SplitPanelTemplate(),
         ]
         self.template_map = {t.get_name(): t for t in self.templates}
         self.format_templates = {"story": StoryTemplate(), "carousel_slide": CarouselSlideTemplate()}
@@ -36,6 +38,8 @@ class TemplateSelector:
                 "meme": "bold_market", "statistic": "bold_market",
                 "elegant": "elegant_minimal", "minimal": "elegant_minimal",
                 "clean": "elegant_minimal", "education": "elegant_minimal",
+                "split": "split_panel", "panel": "split_panel",
+                "highlight": "split_panel", "story": "split_panel",
             }
             name = mapping.get(ai_suggestion.lower())
             if name and name in self.template_map:
@@ -53,13 +57,14 @@ class TemplateSelector:
             templates_desc = (
                 "1. professional_luxury — for major launches, partnerships, investments, milestones, institutional news\n"
                 "2. bold_market — for price surges, crashes, dramatic market moves, alerts, breaking volatility news\n"
-                "3. elegant_minimal — for guides, analysis, reports, educational content, trend overviews, calm updates"
+                "3. elegant_minimal — for guides, analysis, reports, educational content, trend overviews, calm updates\n"
+                "4. split_panel — for strong single-story posts with a key highlight phrase; split photo-top / black-bottom layout"
             )
             resp = client.chat.completions.create(
                 model="gpt-4o-mini",
                 messages=[
                     {"role": "system", "content": "Pick the best poster template. Return JSON only."},
-                    {"role": "user", "content": f"Headline: {headline}\nSummary: {article_summary[:300]}\n\nTemplates:\n{templates_desc}\n\nReturn: {{\"template\": \"professional_luxury\" or \"bold_market\" or \"elegant_minimal\", \"reason\": \"brief why\"}}"}
+                    {"role": "user", "content": f"Headline: {headline}\nSummary: {article_summary[:300]}\n\nTemplates:\n{templates_desc}\n\nReturn: {{\"template\": \"professional_luxury\" or \"bold_market\" or \"elegant_minimal\" or \"split_panel\", \"reason\": \"brief why\"}}"}
                 ],
                 temperature=0.3, response_format={"type": "json_object"},
             )
